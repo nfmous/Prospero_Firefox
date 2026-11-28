@@ -1,6 +1,6 @@
 # Prospero Trade Links for Firefox
 
-Opens Path of Exile 1 trade searches in Prospero only when you choose to. The extension asks for each link by default. Its settings page has an optional automatic mode. Path of Exile 2 links continue to open in the browser until Prospero supports PoE 2.
+Adds a small **Open in Prospero** button to Path of Exile 1 trade-search pages. The page stays in Firefox until you click it. The button opens the Windows `poetrade:` handler registered by Prospero. An optional setting tries automatic opening; Firefox may still ask before launching Prospero. Path of Exile 2 links continue to open in Firefox until Prospero supports PoE 2.
 
 ## Self-distribution
 
@@ -8,20 +8,12 @@ See the [Firefox installation and signing tutorial](INSTALL_FIREFOX.md). Normal 
 
 ## Install for development
 
-1. Use a Prospero build with native trade-link support (`--native-messaging`).
+1. Use a Prospero build that registers the `poetrade:` protocol.
 2. Open `about:debugging#/runtime/this-firefox`, choose **Load Temporary Add-on**, and select `manifest.json` from this repository.
-3. Run the registration script in PowerShell:
+3. Open a `https://www.pathofexile.com/trade/search/...` link. Click **Open in Prospero**, then approve Firefox's external-app prompt if shown. The automatic setting is available in extension settings.
 
-   ```powershell
-   .\register-host.ps1 -ProsperoPath 'C:\path\to\Prospero.exe'
-   ```
-
-   This registers a per-user native messaging host; Prospero does not become the default browser.
-
-4. Open a `https://www.pathofexile.com/trade/search/...` link. Choose **Open in Prospero** or **Stay in browser**. Automatic mode is available on the prompt and in extension settings.
-
-Temporary add-ons disappear when Firefox restarts. The native host manifest points to the exact executable path supplied above; rerun the script if that path changes.
+Temporary add-ons disappear when Firefox restarts.
 
 ## Scope
 
-The extension watches only top-level PoE 1 trade-search navigation on `www.pathofexile.com`. It also recognizes PoE 2 trade URL shapes in code, but does not intercept them yet. This includes links opened by another application in Firefox, such as Path of Building.
+The extension runs only on top-level PoE 1 trade-search pages on `www.pathofexile.com`. This includes pages opened by another application in Firefox, such as Path of Building. It does not run on PoE 2 pages yet.
