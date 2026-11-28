@@ -3,6 +3,7 @@
   "name": "Prospero Trade Links",
   "version": "0.1.0",
   "description": "Choose when Path of Exile trade searches open in Prospero.",
+  "icons": {"128": "icon_128.png"},
   "permissions": ["webNavigation", "tabs", "storage", "nativeMessaging"],
   "host_permissions": ["https://www.pathofexile.com/trade/*"],
   "background": { "scripts": ["background.js"] },
