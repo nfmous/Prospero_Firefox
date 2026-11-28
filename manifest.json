@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Prospero Trade Links",
+  "version": "0.1.0",
+  "description": "Choose when Path of Exile trade searches open in Prospero.",
+  "permissions": ["webNavigation", "tabs", "storage", "nativeMessaging"],
+  "host_permissions": ["https://www.pathofexile.com/trade/*"],
+  "background": { "scripts": ["background.js"] },
+  "options_ui": { "page": "options.html", "open_in_tab": true },
+  "browser_specific_settings": { "gecko": { "id": "trade-links@prospero.app", "strict_min_version": "109.0" } }
+}
